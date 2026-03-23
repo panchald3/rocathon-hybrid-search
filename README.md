@@ -299,16 +299,6 @@ This ensures creators with both relevance *and* revenue potential rise to the to
 
 ---
 
-## 🚀 Next Steps & Future Enhancements
-
-1. **Live Data Integration:** Connect to real creator databases (TikTok, Instagram APIs) for live metrics.
-2. **Dynamic Weighting:** Allow brands to adjust the 45/55 split based on campaign goals.
-3. **Multi-Platform Support:** Search across TikTok, Instagram, YouTube simultaneously.
-4. **Historical Performance Tracking:** A/B test recommendations and learn which creators drive the best ROI.
-5. **Audience Matching:** Layer in brand audience overlap analysis for even tighter recommendations.
-
----
-
 ## 📝 License
 
 This project is open source under the MIT License.
