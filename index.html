@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoC Hybrid Search Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    .shimmer-loading {
+      animation: shimmer 2s infinite;
+      background: linear-gradient(to right, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 1000px 100%;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen font-sans antialiased text-slate-800">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+          R
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500">
+            RoC Hybrid Search
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">Creator Intelligence Engine</p>
+        </div>
+      </div>
+      <div class="text-sm font-medium text-amber-600 bg-amber-50 border border-amber-200 px-4 py-2 rounded-full flex items-center gap-2 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        Live Demo
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-12">
+    
+    <!-- Search Card -->
+    <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-10 mb-12">
+      <div class="text-center mb-10">
+        <h2 class="text-4xl font-bold text-slate-900 mb-3">Find Your Perfect Creator Match</h2>
+        <p class="text-slate-600 text-lg max-w-2xl mx-auto">Our engine blends semantic AI understanding with hard commerce metrics to rank creators by true business ROI.</p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+          
+          <!-- Brand Profile Dropdown -->
+          <div class="w-full md:w-1/3">
+            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Brand Profile</label>
+            <div class="relative">
+              <select id="brand-profile" class="w-full bg-slate-50 border border-slate-300 text-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-medium appearance-none cursor-pointer">
+                <option>Smart Home (Female 25-34)</option>
+                <option>Outdoor Gear (Male 18-34)</option>
+                <option>Luxury Beauty (Female 35-54)</option>
+                <option>Fitness & Wellness (Female 18-45)</option>
+                <option>Tech Gadgets (Male 20-35)</option>
+              </select>
+              <svg class="absolute right-3 top-3.5 h-5 w-5 text-slate-400 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Semantic Query Input -->
+          <div class="w-full md:w-2/3">
+            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Semantic Vibe Search</label>
+            <div class="relative">
+              <input 
+                id="search-input"
+                type="text" 
+                class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all font-medium placeholder:text-slate-400"
+                placeholder="Affordable home decor for small apartments"
+                value="Affordable home decor for small apartments"
+              >
+              <div class="absolute right-4 top-3.5 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <button type="button" onclick="runSearch()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-4 px-6 rounded-xl transition-all transform hover:shadow-lg active:scale-95 flex items-center justify-center gap-3 shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+          <span class="text-lg">Generate Hybrid Ranking</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="text-center py-20">
+      <div class="w-20 h-20 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      </div>
+      <h3 class="text-2xl font-bold text-slate-800 mb-2">Awaiting Search Parameters</h3>
+      <p class="text-slate-500 text-lg">Enter a semantic query above to discover and rank creators.</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="hidden text-center py-20">
+      <div class="mb-6">
+        <div class="inline-flex items-center justify-center">
+          <div class="relative w-16 h-16">
+            <div class="absolute inset-0 rounded-full border-4 border-emerald-200"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-emerald-500 border-r-emerald-500 animate-spin"></div>
+          </div>
+        </div>
+      </div>
+      <h3 class="text-2xl font-bold text-slate-800 mb-2">Embedding Query & Querying Vector DB...</h3>
+      <p class="text-slate-600 text-lg">Calculating semantic cosine similarity and commerce ROI metrics.</p>
+      <div class="mt-6 flex justify-center gap-2">
+        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+      </div>
+    </div>
+
+    <!-- Results Area -->
+    <div id="results-area" class="hidden">
+      <div class="mb-8 flex justify-between items-end border-b-2 border-slate-200 pb-6">
+        <div>
+          <h3 class="text-3xl font-bold text-slate-900">Top Ranked Creators</h3>
+          <p class="text-slate-600 mt-2 font-medium">Weighted 45% Vibe Score / 55% Projected ROI</p>
+        </div>
+        <div class="text-sm font-bold text-emerald-600 bg-emerald-50 px-4 py-2 rounded-full border border-emerald-200 shadow-sm">
+          Top 10 Results
+        </div>
+      </div>
+      
+      <div id="results-container" class="space-y-5">
+        <!-- Results will be inserted here -->
+      </div>
+
+      <div class="mt-10 text-center">
+        <button type="button" onclick="runSearch()" class="text-emerald-600 hover:text-emerald-700 font-semibold py-2 px-6 rounded-lg border border-emerald-200 hover:bg-emerald-50 transition-colors">
+          ← New Search
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-6 text-center text-slate-500 text-sm">
+      <p>RoC Hybrid Search Engine — Hackathon 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Trigger search: Hide empty state, show loading spinner for 1.5s, then fetch results
+     */
+    function runSearch() {
+      document.getElementById('empty-state').classList.add('hidden');
+      document.getElementById('results-area').classList.add('hidden');
+      document.getElementById('loading-state').classList.remove('hidden');
+
+      // Simulate API delay (1.5 seconds)
+      setTimeout(() => {
+        loadData();
+      }, 1500);
+    }
+
+    /**
+     * Fetch from the live backend API and render creator cards
+     */
+    async function loadData() {
+      try {
+        // Extract the search query from the input field
+        const query = document.getElementById('search-input').value.trim();
+        
+        if (!query) {
+          throw new Error('Please enter a search query');
+        }
+
+        // Get the selected brand profile (for now, we'll send a basic structure)
+        // You can extend this to map the dropdown to actual BrandProfile objects
+        const brandProfile = {
+          id: 'default-brand',
+          industries: ['Home'],
+          target_audience: {
+            gender: 'FEMALE',
+            age_ranges: ['25-34']
+          },
+          gmv: 50000
+        };
+
+        // Send a POST request to the backend
+        const response = await fetch('/api/search', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            query: query,
+            brandProfile: brandProfile
+          })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(e => ({ 
+            error: 'Invalid JSON response',
+            status: response.status,
+            statusText: response.statusText
+          }));
+          throw new Error(errorData.message || errorData.error || 'Failed to fetch results');
+        }
+
+        const result = await response.json().catch(e => {
+          console.error('JSON parse error:', e);
+          throw new Error('Invalid JSON in response: ' + e.message);
+        });
+        
+        // Handle the API response structure
+        const creators = result.data || result;
+        renderResults(creators);
+        
+        // Hide loading, show results
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('results-area').classList.remove('hidden');
+      } catch (error) {
+        console.error('Error loading data:', error);
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('results-container').innerHTML = `
+          <div class="text-center py-12 bg-red-50 border border-red-200 rounded-xl">
+            <p class="text-red-600 font-semibold">❌ ${error instanceof Error ? error.message : 'Error loading results. Please try again.'}</p>
+          </div>
+        `;
+        document.getElementById('results-area').classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Render creator cards from JSON data
+     */
+    function renderResults(creators) {
+      const container = document.getElementById('results-container');
+      container.innerHTML = '';
+
+      creators.slice(0, 10).forEach((creator, index) => {
+        const rank = index + 1;
+        const semanticPct = Math.round(creator.scores.semantic_score * 100);
+        const finalScore = Math.round(creator.scores.final_score);
+        const projectedScore = Math.round(creator.scores.projected_score);
+
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all hover:border-emerald-300 transform hover:-translate-y-1';
+        card.innerHTML = `
+          <div class="flex justify-between items-start mb-6">
+            <div class="flex items-start gap-4 flex-1">
+              <!-- Rank Badge -->
+              <div class="flex-shrink-0">
+                <div class="w-14 h-14 rounded-lg bg-gradient-to-br ${getRankGradient(rank)} text-white flex items-center justify-center shadow-md">
+                  <span class="text-xl font-bold">#${rank}</span>
+                </div>
+              </div>
+              
+              <!-- Creator Info -->
+              <div class="flex-1 min-w-0">
+                <h4 class="text-xl font-bold text-slate-900 truncate">@${creator.username}</h4>
+                <p class="text-slate-600 mt-2 line-clamp-2">${creator.bio}</p>
+                
+                <!-- Content Tags -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                  ${creator.content_style_tags.map(tag => `
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full">
+                      ${tag}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Final Score (Large) -->
+            <div class="flex-shrink-0 text-right">
+              <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">
+                ${finalScore}
+              </div>
+              <p class="text-slate-500 text-sm font-medium mt-1">FINAL SCORE</p>
+            </div>
+          </div>
+
+          <!-- Score Metrics -->
+          <div class="grid grid-cols-2 gap-6 mt-8 pt-8 border-t border-slate-200">
+            <!-- Semantic Score -->
+            <div>
+              <div class="flex justify-between items-baseline mb-3">
+                <label class="text-sm font-semibold text-slate-700">Vibe Match</label>
+                <span class="text-lg font-bold text-emerald-600">${semanticPct}%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-full rounded-full transition-all" style="width: ${semanticPct}%"></div>
+              </div>
+            </div>
+
+            <!-- Projected Score -->
+            <div>
+              <div class="flex justify-between items-baseline mb-3">
+                <label class="text-sm font-semibold text-slate-700">Projected ROI</label>
+                <span class="text-lg font-bold text-teal-600">${projectedScore}%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-400 to-teal-600 h-full rounded-full transition-all" style="width: ${Math.min(projectedScore, 100)}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Metrics (Optional Expansion) -->
+          <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 text-sm">
+            <div>
+              <p class="text-slate-500 font-medium">Followers</p>
+              <p class="text-slate-900 font-bold text-lg">${formatNumber(creator.metrics.follower_count)}</p>
+            </div>
+            <div>
+              <p class="text-slate-500 font-medium">Avg Views (30d)</p>
+              <p class="text-slate-900 font-bold text-lg">${formatNumber(creator.metrics.avg_views_30d)}</p>
+            </div>
+            <div>
+              <p class="text-slate-500 font-medium">Engagement Rate</p>
+              <p class="text-slate-900 font-bold text-lg">${(creator.metrics.engagement_rate * 100).toFixed(1)}%</p>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Get gradient color for rank badge
+     */
+    function getRankGradient(rank) {
+      if (rank === 1) return 'from-amber-400 to-amber-600';
+      if (rank === 2) return 'from-slate-400 to-slate-600';
+      if (rank === 3) return 'from-orange-400 to-orange-600';
+      return 'from-emerald-500 to-teal-600';
+    }
+
+    /**
+     * Format large numbers with K/M suffixes
+     */
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+      return num.toString();
+    }
+  </script>
+</body>
+</html>
